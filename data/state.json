@@ -1,0 +1,112 @@
+{
+  "positions": {
+    "P573YLadiWCfDS1AVtBJxDFa7iM7bjruACp7xf1zsdg": {
+      "amount": 68366754998,
+      "totalCostUsd": 2.9991237653237808,
+      "symbol": "特斯拉",
+      "entryPrice": 0.0000432,
+      "decimals": 6,
+      "strategy": "momentum",
+      "entryTime": "2026-01-30T22:25:35.438Z",
+      "highPnlPct": 2.238160262428256,
+      "fdvAtEntry": 43208,
+      "liqAtEntry": 71046.48,
+      "scoreAtEntry": 118.03999999999999,
+      "currentValue": 3.0662489616602997,
+      "currentPrice": 0.00004485,
+      "pnlPct": 2.238160262428256,
+      "illiquid": true
+    },
+    "3QRSswUfMaUaWHhJJhUeZkXcChD13WSVZvVfkRgrFDuw": {
+      "amount": 504224733921,
+      "totalCostUsd": 15.00792844764219,
+      "symbol": "WAR",
+      "entryPrice": 0.00002626,
+      "decimals": 6,
+      "strategy": "momentum",
+      "entryTime": "2026-01-31T06:02:29.260Z",
+      "highPnlPct": 52.23380129996945,
+      "fdvAtEntry": 26264,
+      "liqAtEntry": 49926.08,
+      "scoreAtEntry": 113.25,
+      "currentValue": 21.30853725550146,
+      "currentPrice": 0.00004226,
+      "pnlPct": 41.98186864922802,
+      "illiquid": true
+    },
+    "2FMNmotZAWq9MDi99WEd1RduTnFgzCjN1jkxytbqQ1Z8": {
+      "amount": 335365588885,
+      "totalCostUsd": 10.058871511397637,
+      "symbol": "AUTARDIO",
+      "entryPrice": 0.00002845,
+      "decimals": 6,
+      "strategy": "momentum",
+      "entryTime": "2026-01-31T08:34:56.263Z",
+      "highPnlPct": 1.2609508493741466,
+      "fdvAtEntry": 28450,
+      "liqAtEntry": 51297.52,
+      "scoreAtEntry": 105.2,
+      "currentValue": 10.18505293443745,
+      "currentPrice": 0.00003037,
+      "pnlPct": 1.2544292160093549,
+      "illiquid": true
+    },
+    "HyxYEvSz1mxs54uZKAigQMyKfMhf1FLSq9xps777Yr7E": {
+      "amount": 281157961251,
+      "totalCostUsd": 10.058871511397637,
+      "symbol": "River",
+      "entryPrice": 0.00003099,
+      "decimals": 6,
+      "strategy": "momentum",
+      "entryTime": "2026-01-31T08:34:57.735Z",
+      "highPnlPct": 45.542121954249126,
+      "fdvAtEntry": 30996,
+      "liqAtEntry": 59833.52,
+      "scoreAtEntry": 102.45,
+      "currentValue": 14.639895042339571,
+      "currentPrice": 0.00005207,
+      "pnlPct": 45.542121954249126,
+      "illiquid": true
+    }
+  },
+  "usdcBalance": 1.964347,
+  "solBalance": 0.004789358,
+  "startingValueUsd": 123.08,
+  "strategyStats": {
+    "momentum": {
+      "wins": 6,
+      "losses": 20,
+      "totalPnl": -21.075247889029466
+    },
+    "perps": {
+      "wins": 0,
+      "losses": 0,
+      "totalPnl": 0
+    },
+    "lending": {
+      "deposited": 0,
+      "interestEarned": 0
+    },
+    "flashloan": {
+      "wins": 0,
+      "losses": 0,
+      "totalPnl": 0,
+      "attempts": 0
+    },
+    "scalp": {
+      "wins": 0,
+      "losses": 1,
+      "totalPnl": -0.12518446562682706
+    }
+  },
+  "perpPositions": {},
+  "lendingPositions": {
+    "USDC": {
+      "deposited": 0.08,
+      "protocol": "drift",
+      "since": "2026-01-31T23:31:01.339Z",
+      "lastDeposit": "2026-01-31T23:31:01.339Z"
+    }
+  },
+  "borrowPositions": {}
+}

@@ -1,4 +1,7 @@
 // ========== CONFIG ==========
+// For GitHub Pages: use static JSON in data/ folder + direct CoinGecko
+// For local server: use /api/* endpoints
+const IS_PAGES = location.hostname.includes('github.io') || location.protocol === 'file:';
 const API_BASE = '';
 const REFRESH_MS = 10000;
 const PRICE_REFRESH_MS = 30000;
@@ -42,7 +45,8 @@ function updateClock() {
 // ========== FETCH STATE ==========
 async function fetchState() {
   try {
-    const res = await fetch(`${API_BASE}/api/state`);
+    const url = IS_PAGES ? `data/state.json?t=${Date.now()}` : `${API_BASE}/api/state`;
+    const res = await fetch(url);
     const data = await res.json();
     renderPortfolio(data);
     renderPositions(data.positions || []);
@@ -53,7 +57,8 @@ async function fetchState() {
 // ========== FETCH TRADES ==========
 async function fetchTrades() {
   try {
-    const res = await fetch(`${API_BASE}/api/trades`);
+    const url = IS_PAGES ? `data/trades.json?t=${Date.now()}` : `${API_BASE}/api/trades`;
+    const res = await fetch(url);
     const data = await res.json();
     renderTrades(data);
   } catch (e) { console.warn('Trades fetch error:', e); }
@@ -62,8 +67,19 @@ async function fetchTrades() {
 // ========== FETCH PRICES ==========
 async function fetchPrices() {
   try {
-    const res = await fetch(`${API_BASE}/api/prices`);
-    const data = await res.json();
+    let data;
+    if (IS_PAGES) {
+      const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana,bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true');
+      const cg = await res.json();
+      data = {
+        solana: { usd: cg.solana?.usd, usd_24h_change: cg.solana?.usd_24h_change },
+        bitcoin: { usd: cg.bitcoin?.usd, usd_24h_change: cg.bitcoin?.usd_24h_change },
+        ethereum: { usd: cg.ethereum?.usd, usd_24h_change: cg.ethereum?.usd_24h_change }
+      };
+    } else {
+      const res = await fetch(`${API_BASE}/api/prices`);
+      data = await res.json();
+    }
     renderPrices(data);
   } catch (e) { console.warn('Prices fetch error:', e); }
 }
