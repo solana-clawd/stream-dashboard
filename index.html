@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, height=1080, initial-scale=1">
+  <title>Solana Trading Dashboard — LIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Scanline overlay -->
+  <div class="scanlines"></div>
+
+  <!-- LIVE indicator -->
+  <div class="live-indicator">
+    <span class="live-dot"></span>
+    <span>LIVE</span>
+  </div>
+
+  <!-- UTC Clock -->
+  <div class="utc-clock" id="utcClock">00:00:00 UTC</div>
+
+  <!-- Price Ticker Bar -->
+  <div class="ticker-bar" id="tickerBar">
+    <div class="ticker-item" id="ticker-sol">
+      <span class="ticker-icon">◎</span>
+      <span class="ticker-name">SOL</span>
+      <span class="ticker-price" id="price-sol">$—</span>
+      <span class="ticker-change" id="change-sol">—%</span>
+    </div>
+    <div class="ticker-divider">│</div>
+    <div class="ticker-item" id="ticker-btc">
+      <span class="ticker-icon">₿</span>
+      <span class="ticker-name">BTC</span>
+      <span class="ticker-price" id="price-btc">$—</span>
+      <span class="ticker-change" id="change-btc">—%</span>
+    </div>
+    <div class="ticker-divider">│</div>
+    <div class="ticker-item" id="ticker-eth">
+      <span class="ticker-icon">Ξ</span>
+      <span class="ticker-name">ETH</span>
+      <span class="ticker-price" id="price-eth">$—</span>
+      <span class="ticker-change" id="change-eth">—%</span>
+    </div>
+    <div class="ticker-divider">│</div>
+    <div class="ticker-tps">
+      <span class="ticker-name">TPS</span>
+      <span class="ticker-price" id="tps-counter">—</span>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="dashboard-grid">
+
+    <!-- Portfolio Overview -->
+    <div class="card portfolio-card">
+      <div class="card-header">
+        <div class="card-title">
+          <svg class="solana-logo" viewBox="0 0 24 24" width="18" height="18"><path fill="#9945ff" d="M20.5 16.2l-2.8 3a.6.6 0 01-.4.2H3.6a.3.3 0 01-.2-.5l2.8-3a.6.6 0 01.4-.2h13.7a.3.3 0 01.2.5zm-2.8-7.5a.6.6 0 00-.4-.2H3.6a.3.3 0 00-.2.5l2.8 3a.6.6 0 00.4.2h13.7a.3.3 0 00.2-.5l-2.8-3zM3.6 7.3h13.7a.6.6 0 00.4-.2l2.8-3a.3.3 0 00-.2-.5H6.6a.6.6 0 00-.4.2l-2.8 3a.3.3 0 00.2.5z"/></svg>
+          PORTFOLIO
+        </div>
+        <div class="card-badge">AUTO-REFRESH</div>
+      </div>
+      <div class="portfolio-value">
+        <div class="portfolio-label">Total Value</div>
+        <div class="portfolio-amount" id="portfolioValue">$0.00</div>
+      </div>
+      <div class="portfolio-pnl">
+        <div class="pnl-box" id="pnlBox">
+          <span class="pnl-label">PnL</span>
+          <span class="pnl-value" id="pnlValue">0%</span>
+        </div>
+        <canvas class="sparkline" id="sparkline" width="120" height="40"></canvas>
+      </div>
+      <div class="portfolio-balances">
+        <div class="balance-item">
+          <span class="balance-label">◎ SOL</span>
+          <span class="balance-value" id="solBalance">0.00</span>
+        </div>
+        <div class="balance-item">
+          <span class="balance-label">$ USDC</span>
+          <span class="balance-value" id="usdcBalance">0.00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Win/Loss Record -->
+    <div class="card winloss-card">
+      <div class="card-header">
+        <div class="card-title">RECORD</div>
+      </div>
+      <div class="winloss-display">
+        <span class="win-count" id="winCount">0</span>
+        <span class="winloss-w">W</span>
+        <span class="winloss-slash">/</span>
+        <span class="loss-count" id="lossCount">0</span>
+        <span class="winloss-l">L</span>
+      </div>
+      <div class="winrate-bar">
+        <div class="winrate-fill" id="winrateFill"></div>
+      </div>
+      <div class="winrate-stats">
+        <span class="winrate-pct" id="winratePct">0%</span>
+        <span class="total-pnl" id="totalPnl">$0.00</span>
+      </div>
+    </div>
+
+    <!-- Active Positions -->
+    <div class="card positions-card">
+      <div class="card-header">
+        <div class="card-title">ACTIVE POSITIONS</div>
+        <div class="card-badge" id="posCount">0</div>
+      </div>
+      <div class="positions-table">
+        <div class="positions-header">
+          <span>TOKEN</span>
+          <span>COST</span>
+          <span>VALUE</span>
+          <span>PNL %</span>
+          <span>AGE</span>
+        </div>
+        <div class="positions-body" id="positionsBody"></div>
+      </div>
+    </div>
+
+    <!-- Trade Feed -->
+    <div class="card trades-card">
+      <div class="card-header">
+        <div class="card-title">TRADE FEED</div>
+        <div class="card-badge">RECENT</div>
+      </div>
+      <div class="trades-body" id="tradesBody"></div>
+    </div>
+
+    <!-- Block Visualizer -->
+    <div class="card visualizer-card">
+      <div class="card-header">
+        <div class="card-title">SOLANA NETWORK</div>
+        <div class="card-badge" id="blockHeight">BLOCK #—</div>
+      </div>
+      <canvas id="blockCanvas"></canvas>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

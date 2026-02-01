@@ -1,0 +1,12 @@
+{
+  "name": "solana-stream-dashboard",
+  "version": "1.0.0",
+  "description": "Live Solana Trading Dashboard for streaming",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}
